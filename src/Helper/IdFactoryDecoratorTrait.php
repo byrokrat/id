@@ -19,12 +19,12 @@ trait IdFactoryDecoratorTrait
      */
     private $decoratedFactory;
 
-    public function __construct(IdFactoryInterface $decoratedFactory = null)
+    public function __construct(?IdFactoryInterface $decoratedFactory = null)
     {
         $this->decoratedFactory = $decoratedFactory ?: new FailingIdFactory();
     }
 
-    public function createId(string $raw, \DateTimeInterface $atDate = null): IdInterface
+    public function createId(string $raw, ?\DateTimeInterface $atDate = null): IdInterface
     {
         try {
             return $this->createNewInstance($raw, $atDate);
@@ -33,5 +33,5 @@ trait IdFactoryDecoratorTrait
         }
     }
 
-    abstract protected function createNewInstance(string $raw, \DateTimeInterface $atDate = null): IdInterface;
+    abstract protected function createNewInstance(string $raw, ?\DateTimeInterface $atDate = null): IdInterface;
 }
