@@ -8,7 +8,7 @@ class OrganizationIdFactory implements IdFactoryInterface
 {
     use Helper\IdFactoryDecoratorTrait;
 
-    protected function createNewInstance(string $raw, \DateTimeInterface $atDate = null): IdInterface
+    protected function createNewInstance(string $raw, ?\DateTimeInterface $atDate = null): IdInterface
     {
         return new OrganizationId($raw);
     }
